@@ -1,0 +1,11 @@
+@Viamatica.Api_HostAddress = http://localhost:5242
+
+GET {{Viamatica.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Viamatica.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Viamatica.Api/Viamatica.Api.csproj" />
+  <Project Path="Viamatica.Application/Viamatica.Application.csproj" />
+  <Project Path="Viamatica.Domain/Viamatica.Domain.csproj" />
+  <Project Path="Viamatica.Infrastructure/Viamatica.Infrastructure.csproj" />
+</Solution>
