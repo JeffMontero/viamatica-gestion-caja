@@ -55,6 +55,16 @@
         "net11.0": {
           "framework": "net11.0",
           "targetAlias": "net11.0",
+          "dependencies": {
+            "ClosedXML": {
+              "target": "Package",
+              "version": "[0.105.1, )"
+            },
+            "CsvHelper": {
+              "target": "Package",
+              "version": "[34.1.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -818,6 +828,8 @@
           "targetAlias": "net11.0",
           "dependencies": {
             "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
               "version": "[11.0.0, )"
             },

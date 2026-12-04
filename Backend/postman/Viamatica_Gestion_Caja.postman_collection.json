@@ -1,0 +1,487 @@
+{
+  "info": {
+    "_postman_id": "a7c2d6e4-9b1f-4e6a-8c34-viamatica-caja",
+    "name": "Viamatica Gestión de Caja API",
+    "description": "Colección completa de pruebas para Auth, Usuarios, Clientes, Servicios, Cajas, Turnos, Contratos y Pagos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "jwt_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth y Menú",
+      "item": [
+        {
+          "name": "Login (Admin / Gestor / Cajero)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.token) {",
+                  "  pm.collectionVariables.set('jwt_token', res.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin1234\",\n  \"password\": \"Admin1234\"\n}"
+            },
+            "url": "{{baseUrl}}/Auth/login"
+          }
+        },
+        {
+          "name": "Recuperar Contraseña",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"cajero123\",\n  \"email\": \"cajero1@viamatica.com\",\n  \"newPassword\": \"Cajero1234\"\n}"
+            },
+            "url": "{{baseUrl}}/Auth/recover-password"
+          }
+        },
+        {
+          "name": "Obtener Menú por Rol",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Auth/menu"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/Auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Usuarios",
+      "item": [
+        {
+          "name": "Listar Usuarios",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Users"
+          }
+        },
+        {
+          "name": "Listar Cajeros Activos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Users/cajeros"
+          }
+        },
+        {
+          "name": "Crear Usuario (Gestor o Cajero)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"cajero345\",\n  \"email\": \"cajero3@viamatica.com\",\n  \"password\": \"Cajero345\",\n  \"roleName\": \"Cajero\"\n}"
+            },
+            "url": "{{baseUrl}}/Users"
+          }
+        },
+        {
+          "name": "Actualizar Usuario (Solo Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"cajero345\",\n  \"email\": \"cajero3_nuevo@viamatica.com\",\n  \"roleName\": \"Cajero\",\n  \"password\": null\n}"
+            },
+            "url": "{{baseUrl}}/Users/5"
+          }
+        },
+        {
+          "name": "Aprobar Usuario (Solo Admin)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/Users/5/approve"
+          }
+        },
+        {
+          "name": "Cambiar Estado Usuario (ACT/INA/BLO)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"statusId\": \"ACT\"\n}"
+            },
+            "url": "{{baseUrl}}/Users/5/status"
+          }
+        },
+        {
+          "name": "Importar Usuarios Masivo (.csv / .xlsx)",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/Users/import"
+          }
+        },
+        {
+          "name": "Eliminar Usuario (Lógico)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/Users/5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Clientes",
+      "item": [
+        {
+          "name": "Listar Clientes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Clients"
+          }
+        },
+        {
+          "name": "Buscar Cliente por Identificación",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Clients/by-identification/0912345678"
+          }
+        },
+        {
+          "name": "Crear Cliente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Carlos Andrés\",\n  \"lastName\": \"Pérez Gómez\",\n  \"identification\": \"0912345678\",\n  \"email\": \"carlos.perez@correo.com\",\n  \"phoneNumber\": \"0991234567\",\n  \"address\": \"Av. 9 de Octubre y Boyacá #1234 Guayaquil\",\n  \"referenceAddress\": \"Edificio esquinero frente al parque central\"\n}"
+            },
+            "url": "{{baseUrl}}/Clients"
+          }
+        },
+        {
+          "name": "Actualizar Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Carlos Andrés\",\n  \"lastName\": \"Pérez Gómez\",\n  \"identification\": \"0912345678\",\n  \"email\": \"carlos.actualizado@correo.com\",\n  \"phoneNumber\": \"0991234568\",\n  \"address\": \"Av. Francisco de Orellana Mz 12 Solar 4\",\n  \"referenceAddress\": \"Junto al centro comercial norte planta baja\"\n}"
+            },
+            "url": "{{baseUrl}}/Clients/1"
+          }
+        },
+        {
+          "name": "Cambiar Estado Cliente",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true\n}"
+            },
+            "url": "{{baseUrl}}/Clients/1/status"
+          }
+        },
+        {
+          "name": "Importar Clientes Masivo (.csv / .xlsx)",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/Clients/import"
+          }
+        },
+        {
+          "name": "Eliminar Cliente (Lógico)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/Clients/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Servicios y Formas de Pago",
+      "item": [
+        {
+          "name": "Listar Servicios y Equipos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Services"
+          }
+        },
+        {
+          "name": "Crear Servicio (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceName\": \"Internet Gamer 500\",\n  \"serviceDescription\": \"Fibra simétrica baja latencia 500 Mbps\",\n  \"speedMbps\": 500,\n  \"price\": 49.99,\n  \"devices\": [\"Router Gaming WiFi 6E\"]\n}"
+            },
+            "url": "{{baseUrl}}/Services"
+          }
+        },
+        {
+          "name": "Actualizar Servicio (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceName\": \"Internet Gamer 500 Plus\",\n  \"serviceDescription\": \"Fibra simétrica 500 Mbps actualizada\",\n  \"speedMbps\": 500,\n  \"price\": 47.99,\n  \"devices\": null\n}"
+            },
+            "url": "{{baseUrl}}/Services/4"
+          }
+        },
+        {
+          "name": "Eliminar Servicio (Lógico)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/Services/4"
+          }
+        },
+        {
+          "name": "Listar Formas de Pago",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Services/payment-methods"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Cajas y Turnos",
+      "item": [
+        {
+          "name": "Listar Cajas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/TurnsAndCash/cashes"
+          }
+        },
+        {
+          "name": "Crear Caja",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cashDescription\": \"Caja 4 - Express\"\n}"
+            },
+            "url": "{{baseUrl}}/TurnsAndCash/cashes"
+          }
+        },
+        {
+          "name": "Asignar Cajero a Caja (Máx 2)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 4,\n  \"cashId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/TurnsAndCash/cashes/assign-user"
+          }
+        },
+        {
+          "name": "Desasignar Cajero de Caja",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/TurnsAndCash/cashes/1/users/4"
+          }
+        },
+        {
+          "name": "Tomar Caja (Cajero asignado)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/TurnsAndCash/cashes/1/claim"
+          }
+        },
+        {
+          "name": "Liberar Caja",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/TurnsAndCash/cashes/1/release"
+          }
+        },
+        {
+          "name": "Listar Turnos del Día",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/TurnsAndCash/turns"
+          }
+        },
+        {
+          "name": "Crear Turno (usa fn_generate_next_turn_code)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cashId\": 1,\n  \"attentionTypeId\": \"ATC\",\n  \"clientId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/TurnsAndCash/turns"
+          }
+        },
+        {
+          "name": "Actualizar Estado de Turno",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"attentionStatusId\": 3,\n  \"userCajeroId\": 3\n}"
+            },
+            "url": "{{baseUrl}}/TurnsAndCash/turns/1/status"
+          }
+        },
+        {
+          "name": "Eliminar Turno (Lógico)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/TurnsAndCash/turns/1"
+          }
+        },
+        {
+          "name": "Resumen / Dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/TurnsAndCash/summary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Contratos y Pagos",
+      "item": [
+        {
+          "name": "Listar Contratos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Contracts"
+          }
+        },
+        {
+          "name": "Crear Contrato (VIG)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientId\": 1,\n  \"serviceId\": 1,\n  \"methodPaymentId\": 1,\n  \"startDate\": \"2026-12-04T00:00:00Z\",\n  \"endDate\": \"2027-12-04T00:00:00Z\"\n}"
+            },
+            "url": "{{baseUrl}}/Contracts"
+          }
+        },
+        {
+          "name": "Cambiar Servicio (Pasa anterior a SUS, crea REN)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newServiceId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/Contracts/1/change-service"
+          }
+        },
+        {
+          "name": "Cambiar Forma de Pago",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newMethodPaymentId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/Contracts/2/payment-method"
+          }
+        },
+        {
+          "name": "Cancelar Contrato (CAN)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/Contracts/2/cancel"
+          }
+        },
+        {
+          "name": "Eliminar Contrato (Lógico)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/Contracts/2"
+          }
+        },
+        {
+          "name": "Registrar Pago",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientId\": 1,\n  \"contractId\": 2,\n  \"amount\": 38.50\n}"
+            },
+            "url": "{{baseUrl}}/Contracts/payments"
+          }
+        },
+        {
+          "name": "Listar Pagos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Contracts/payments"
+          }
+        }
+      ]
+    }
+  ]
+}

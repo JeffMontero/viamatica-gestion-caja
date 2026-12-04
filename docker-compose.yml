@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: viamatica-db
+    environment:
+      POSTGRES_DB: viamatica_caja
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-12345}
+    ports:
+      - "5432:5432"
+    volumes:
+      - viamatica_pgdata:/var/lib/postgresql/data
+      - ./Backend/database/init_schema_and_functions.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d viamatica_caja"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./Backend/src
+      dockerfile: ../Dockerfile
+    container_name: viamatica-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=viamatica_caja;Username=postgres;Password=${POSTGRES_PASSWORD:-12345}
+      Jwt__Key: ${JWT_KEY:-ClaveSecreta}
+      Jwt__Issuer: Viamatica.Api
+      Jwt__Audience: Viamatica.Client
+      Jwt__ExpireMinutes: "240"
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./Frontend/viamatica-web
+      dockerfile: Dockerfile
+    container_name: viamatica-web
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  viamatica_pgdata:

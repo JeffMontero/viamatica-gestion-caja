@@ -1,9 +1,15 @@
 {
   "version": 2,
-  "dgSpecHash": "dQziaM+vrcM=",
+  "dgSpecHash": "f1ajCrFxdis=",
   "success": true,
   "projectFilePath": "C:\\Users\\HP\\viamatica-gestion-caja\\Backend\\src\\Viamatica.Infrastructure\\Viamatica.Infrastructure.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\HP\\.nuget\\packages\\closedxml\\0.105.1\\closedxml.0.105.1.nupkg.sha512",
+    "C:\\Users\\HP\\.nuget\\packages\\closedxml.parser\\2.0.0\\closedxml.parser.2.0.0.nupkg.sha512",
+    "C:\\Users\\HP\\.nuget\\packages\\csvhelper\\34.1.0\\csvhelper.34.1.0.nupkg.sha512",
+    "C:\\Users\\HP\\.nuget\\packages\\documentformat.openxml\\3.1.1\\documentformat.openxml.3.1.1.nupkg.sha512",
+    "C:\\Users\\HP\\.nuget\\packages\\documentformat.openxml.framework\\3.1.1\\documentformat.openxml.framework.3.1.1.nupkg.sha512",
+    "C:\\Users\\HP\\.nuget\\packages\\excelnumberformat\\1.1.0\\excelnumberformat.1.1.0.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\humanizer.core\\3.0.10\\humanizer.core.3.0.10.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\microsoft.build.framework\\18.9.6\\microsoft.build.framework.18.9.6.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\microsoft.codeanalysis.analyzers\\5.9.0-1.26328.17\\microsoft.codeanalysis.analyzers.5.9.0-1.26328.17.nupkg.sha512",
@@ -26,13 +32,16 @@
     "C:\\Users\\HP\\.nuget\\packages\\mono.texttemplating\\3.0.0\\mono.texttemplating.3.0.0.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\npgsql\\11.0.0\\npgsql.11.0.0.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\npgsql.entityframeworkcore.postgresql\\11.0.0\\npgsql.entityframeworkcore.postgresql.11.0.0.nupkg.sha512",
+    "C:\\Users\\HP\\.nuget\\packages\\rbush.signed\\4.0.0\\rbush.signed.4.0.0.nupkg.sha512",
+    "C:\\Users\\HP\\.nuget\\packages\\sixlabors.fonts\\1.0.0\\sixlabors.fonts.1.0.0.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\system.codedom\\6.0.0\\system.codedom.6.0.0.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\system.composition\\10.0.1\\system.composition.10.0.1.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\system.composition.attributedmodel\\10.0.1\\system.composition.attributedmodel.10.0.1.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\system.composition.convention\\10.0.1\\system.composition.convention.10.0.1.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\system.composition.hosting\\10.0.1\\system.composition.hosting.10.0.1.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\system.composition.runtime\\10.0.1\\system.composition.runtime.10.0.1.nupkg.sha512",
-    "C:\\Users\\HP\\.nuget\\packages\\system.composition.typedparts\\10.0.1\\system.composition.typedparts.10.0.1.nupkg.sha512"
+    "C:\\Users\\HP\\.nuget\\packages\\system.composition.typedparts\\10.0.1\\system.composition.typedparts.10.0.1.nupkg.sha512",
+    "C:\\Users\\HP\\.nuget\\packages\\system.io.packaging\\8.0.1\\system.io.packaging.8.0.1.nupkg.sha512"
   ],
   "logs": []
 }
